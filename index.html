@@ -329,6 +329,17 @@
     margin-bottom: 16px;
     outline: none;
   }
+  .pin-settings {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+}
+
+.pin-settings input {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
 
   .modal-btns {
     display: flex;
@@ -347,6 +358,55 @@
 
   .btn-cancel { background: #EEE; color: #333; }
   .btn-confirm { background: #111; color: #FFF; }
+  .custom-alert-overlay { 
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .custom-alert-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .custom-alert-box {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 22px;
+    max-width: 290px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+  .custom-alert-box h4 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: #4A1D34;
+    margin-bottom: 8px;
+  }
+  .custom-alert-box p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .custom-alert-box button {
+    width: 100%;
+    padding: 10px;
+    background: #DB2777;
+    color: #FFF;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body id="body-root">
@@ -385,6 +445,18 @@
         <button class="btn-cancel" onclick="closeModal()">Cancel</button>
         <button class="btn-confirm" onclick="confirmSwitch()">Unlock</button>
       </div>
+    </div>
+  </div>
+  <div class="pin-settings">
+  <input type="number" id="new-pin-input" placeholder="Enter new PIN (4+ digits)">
+  <button onclick="updatePin()">Save PIN</button>
+</div>
+    <!-- Custom Alert Box (To teach how to avoid alert() while ensuring clean UI) -->
+  <div class="custom-alert-overlay" id="custom-alert-modal">
+    <div class="custom-alert-box">
+      <h4>Notice</h4>
+      <p id="custom-alert-msg">Message goes here...</p>
+      <button onclick="closeCustomAlert()">Okay</button>
     </div>
   </div>
 
@@ -1442,7 +1514,6 @@ Day 30 is your initiation into living every day as a fully conscious, grounded, 
   let currentDay = 1;
   let currentTab = 'journal';
   let storedPin = localStorage.getItem('awakening_pin') || '1234';
-
   function init() {
     renderChips();
     renderView();
@@ -1573,6 +1644,7 @@ Day 30 is your initiation into living every day as a fully conscious, grounded, 
     document.getElementById('pin-field').value = '';
     document.getElementById('pin-modal').classList.add('active');
   }
+  
 
   function closeModal() {
     document.getElementById('pin-modal').classList.remove('active');
@@ -1589,6 +1661,19 @@ Day 30 is your initiation into living every day as a fully conscious, grounded, 
       alert("Incorrect PIN. Default is 1234.");
     }
   }
+  // setting your own PIN
+  function updatePin() { 
+    const newPinValue= document.getElementById('new-pin-input').value;
+    if(newPinValue && newPinValue.length >= 4) {
+       storedPin = newPinValue; //update the variable in active memory
+       localStorage.setItem('awakening_pin', newPinValue); //permanently saves it
+      alert("Security PIN successfully updated!"); 
+        renderView(); //refresh the view to show the change
+    }
+    else { alert( "Please eneter 4 digits.");}
+                            
+    }
+
 
   window.onload = init;
 </script>
