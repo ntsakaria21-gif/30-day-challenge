@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The 30-Day Awakening Project</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    /* Feminine Default Palette */
+    --bg-main: #FFF5F8;
+    --card-bg: #FFFFFF;
+    --text-main: #4A1D34;
+    --text-muted: #834C68;
+    --accent: #DB2777;
+    --accent-subtle: #FCE7F3;
+    --border: #FBCFE8;
+    --header-bg: rgba(255, 255, 255, 0.9);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  }
+
+  .theme-male {
+    /* Masculine Palette */
+    --bg-main: #FBF8F3;
+    --card-bg: #FFFFFF;
+    --text-main: #2C1D11;
+    --text-muted: #6B5446;
+    --accent: #8C533C;
+    --accent-subtle: #EAD7C5;
+    --border: #D9CBBF;
+    --header-bg: rgba(251, 248, 243, 0.95);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    padding-bottom: 60px;
+  }
+
+  /* Header Bar */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+  }
+
+  .edition-badge {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--accent-subtle);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .btn-switch {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    background: rgba(0,0,0,0.03);
+    padding: 4px;
+    margin: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--card-bg);
+    color: var(--text-main);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  }
+
+  .day-header h1 {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 6px;
+  }
+
+  .day-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  .section-title {
+    font-serif: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .teaching-text {
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  /* Micro Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: 500px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .mini-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .mini-box span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .mini-box p {
+    font-size: 12px;
+    color: var(--text-main);
+  }
+
+  /* Inputs */
+  .journal-field {
+    margin-bottom: 16px;
+  }
+
+  .journal-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-main);
+  }
+
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+  }
+
+  textarea:focus {
+    border-color: var(--accent);
+    background: #FFFFFF;
+  }
+
+  /* Day Selector Drawer / Selector */
+  .day-selector {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+
+  .day-selector::-webkit-scrollbar { display: none; }
+
+  .day-chip {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .day-chip.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  .modal-card h3 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .modal-card p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+
+  .pin-input {
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #DDD;
+    margin-bottom: 16px;
+    outline: none;
+  }
+
+  .modal-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .modal-btns button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-cancel { background: #EEE; color: #333; }
+  .btn-confirm { background: #111; color: #FFF; }
+</style>
+</head>
+<body id="body-root">
+
+  <header>
+    <span class="edition-badge" id="edition-badge">🌸 HER EDITION</span>
+    <button class="btn-switch" onclick="promptSwitchProfile()">🔒 Switch Profile</button>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" id="tab-journal-btn" onclick="setTab('journal')">30 Days</button>
+    <button class="tab-btn" id="tab-couples-btn" onclick="setTab('couples')">Couples</button>
+    <button class="tab-btn" id="tab-os-btn" onclick="setTab('os')">Personal OS</button>
+  </div>
+
+  <div class="container">
+    
+    <!-- Day Horizontal Selector -->
+    <div class="day-selector" id="day-chips">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- MAIN VIEW AREA -->
+    <div id="view-content">
+      <!-- Injected by JS -->
+    </div>
+
+  </div>
+
+  <!-- SECURITY MODAL -->
+  <div class="modal-overlay" id="pin-modal">
+    <div class="modal-card">
+      <h3>Security Verification</h3>
+      <p id="modal-desc">Enter 4-digit PIN to switch profiles.</p>
+      <input type="password" id="pin-field" class="pin-input" maxlength="6" placeholder="••••">
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmSwitch()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const CONTENT = {
+    female: {
+      badge: "🌸 HER EDITION",
+      themeClass: "",
+      days: {
+        1: {
+          title: "Deconstructing the Performed Self",
+          theme: "Noticing where validation-seeking disguises itself as personality.",
+          rigor: "🟢 ESTABLISHED (Social Psychology)",
+          teaching: `For years, much of what you have called 'my personality' has actually been an elaborate, survival-adapted strategy to remain safe, liked, and validated. In feminine social conditioning, this often presents as hyper-vigilant charm, softness used as a shield, appeasement, or performing hyper-competence so no one can criticize you.
+
+To wake up inside your own life, you must learn to distinguish between authentic desire and performed identity. Softness is not appeasement; true feminine softness is an open, unshakeable presence that stems from deep inner safety, not a tactic to prevent rejection.`,
+          morning: "10 Min Stillness: Notice every urge to check your phone or adjust your posture for approval. Label it gently: 'Performing.'",
+          daytime: "3-Second Audit: Before agreeing to a request today, pause 3 seconds. Ask: 'Am I saying this because it's true, or to manage their opinion of me?'",
+          evening: "Unmasking Review: Write down 2 moments today where you felt the physical urge to appease.",
+          unhinged: "The Unbothered Walk: Walk 30% slower than usual through a public space with your hands relaxed at your sides and head high.",
+          questions: [
+            "What identity traits do I perform most frequently when I feel insecure?",
+            "In what relationships do I feel safe enough to completely stop performing?",
+            "What am I afraid would happen if I showed up as 20% less accommodating today?"
+          ]
+        },
+        2: {
+          title: "Interoceptive Grounding & Emotional Hosting",
+          theme: "Shifting from being consumed by emotions to spacious hosting.",
+          rigor: "🟢 ESTABLISHED (Neuroscience)",
+          teaching: `Most people believe they are their thoughts and feelings. When anxiety arises, they say 'I am anxious.' Real awakening begins when you move from being the storm to becoming the spacious sky in which the storm occurs.
+
+In feminine embodiment, emotional intelligence is not about controlling or suppressing emotion; it is about developing deep interoceptive capacity—the ability to physically feel sensation in the body without immediately labeling it as a disaster.`,
+          morning: "15-Min Body Scan: Lie flat. Locate physical tightness. Do not fix it. Say silently: 'I host you with permission.'",
+          daytime: "Emotion as Weather: When triggered today, close your eyes for 10 seconds. Describe the feeling purely as physical parameters.",
+          evening: "Somatic Tracking: Document the exact physical location in your body where you held stress today.",
+          unhinged: "3-Minute Melodramatic Release: In private, physically exaggerate an emotion through expressive body movement, then instantly drop into total stillness.",
+          questions: [
+            "What emotion do I routinely try to escape using distraction or busyness?",
+            "How does my body physically signal that I am entering a state of defense?",
+            "What would it look like to treat my emotional discomfort like an honored guest?"
+          ]
+        }
+      }
+    },
+    male: {
+      badge: "🤎 HIS EDITION",
+      themeClass: "theme-male",
+      days: {
+        1: {
+          title: "Deconstructing the Drifting Masculine",
+          theme: "Recognizing reactiveness, passive compliance, and hidden apathy.",
+          rigor: "🟢 ESTABLISHED (Behavioral Psychology)",
+          teaching: `A vast majority of men move through life in a state of quiet, reactive drift. They wake up to alarms set by external demands, respond to emails sent by other people's priorities, pacify dissatisfaction with digital dopamine, and confuse providing maintenance with living with purpose.
+
+Masculine awakening is not hyper-aggressive hustle or emotional suppression. It begins with stark honesty: Where have you surrendered your agency? Grounded masculinity is the capacity to stand anchored in your own presence, making deliberate choices.`,
+          morning: "10 Min Grounded Stillness: Sit upright, feet flat on the floor, spine erect. Hold unshakeable posture while observing mind chatter.",
+          daytime: "Reactivity Stop-Sign: Whenever you feel rushed or defensive today, wait 5 full seconds before responding. Own the space between impulse and action.",
+          evening: "Agency Audit: List every commitment made today. Mark whether it was deliberate choice (C) or passive compliance (P).",
+          unhinged: "The Silent Stance: Enter a store or lobby, walk to the center, stop, and stand still with complete composure for 15 seconds without checking your phone.",
+          questions: [
+            "Where in my life am I currently waiting for things to change without taking direct action?",
+            "How do I use subtle distractions (scrolling, news, routine) to avoid feeling my own lack of direction?",
+            "What would my life look like if I stopped seeking passive comfort as my primary goal?"
+          ]
+        },
+        2: {
+          title: "Interoceptive Grounding & Emotional Armor",
+          theme: "Breaking the habit of turning emotional sensation into mental anger or numbness.",
+          rigor: "🟢 ESTABLISHED (Affective Neuroscience)",
+          teaching: `Men are socially trained to handle uncomfortable emotions in two ways: suppressing them into stoic numbness, or converting them instantly into frustration or workaholic overdrive. Both strategies stem from physical cowardice—a fear of feeling vulnerable bodily sensations.
+
+Real masculine strength is not the absence of feeling; it is the capacity to hold strong emotional voltage without collapsing or lashing out.`,
+          morning: "15-Min Pelvic Breathwork: Deep abdominal breathing into the pelvis. Feel physical expansion and contraction without commentary.",
+          daytime: "Notice the First Clench: Catch the moment your shoulders, jaw, or stomach tighten today. Consciously drop your shoulders and release the belly.",
+          evening: "Somatic De-Armoring: Review stress triggers from today and identify where you physically armored your body.",
+          unhinged: "The Cold Shower Stoic: Take a 2-minute ice-cold shower. You are forbidden to gasp or tense your face. Maintain slow, steady breathing.",
+          questions: [
+            "What emotion do I most quickly convert into irritability or detachment?",
+            "When I feel overwhelmed, do I tend to shut down physically or attack verbally?",
+            "What does my body feel like when I am completely grounded and calm?"
+          ]
+        }
+      }
+    }
+  };
+
+  const COUPLES = [
+    { id: 1, title: "Opening Check-In & Unmasking", desc: "Before starting the 30 days separately, name where you're each starting from. The listener's role is solely to host sovereign, unjudgmental space.", qA: "What mask do you feel most exhausted wearing in your daily life right now?", qB: "Is there any area of our relationship where you feel you need to perform for my approval?" },
+    { id: 2, title: "Appreciation Exchange", desc: "Specific appreciation lands differently than general praise. Name one tiny, specific thing your partner did recently that went unacknowledged.", qA: "Name one specific thing your partner did recently that you haven't thanked them for.", qB: "Say it out loud to them now before documenting your reaction here." }
+  ];
+
+  // STATE
+  let currentProfile = 'female';
+  let currentDay = 1;
+  let currentTab = 'journal';
+  let storedPin = localStorage.getItem('awakening_pin') || '1234';
+
+  function init() {
+    renderChips();
+    renderView();
+  }
+
+  function renderChips() {
+    const container = document.getElementById('day-chips');
+    if (currentTab !== 'journal') {
+      container.style.display = 'none';
+      return;
+    }
+    container.style.display = 'flex';
+    container.innerHTML = '';
+    
+    for(let i = 1; i <= 30; i++) {
+      const chip = document.createElement('div');
+      chip.className = `day-chip ${i === currentDay ? 'active' : ''}`;
+      chip.innerText = `Day ${i}`;
+      chip.onclick = () => {
+        currentDay = i;
+        renderChips();
+        renderView();
+      };
+      container.appendChild(chip);
+    }
+  }
+
+  function setTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`tab-${tab}-btn`).classList.add('active');
+    renderChips();
+    renderView();
+  }
+
+  function renderView() {
+    const container = document.getElementById('view-content');
+    const profile = CONTENT[currentProfile];
+    
+    // Apply body theme
+    document.getElementById('body-root').className = profile.themeClass;
+    document.getElementById('edition-badge').innerText = profile.badge;
+
+    if (currentTab === 'journal') {
+      const dayData = profile.days[currentDay] || getFallbackDay(currentDay);
+      container.innerHTML = `
+        <div class="card day-header">
+          <span style="font-size:11px; font-weight:700; color:var(--accent); tracking-wide:1px;">${dayData.rigor}</span>
+          <h1>${dayData.title}</h1>
+          <p class="day-subtitle">"${dayData.theme}"</p>
+        </div>
+
+        <div class="card">
+          <div class="section-title">📖 Deep Teaching</div>
+          <div class="teaching-text">${dayData.teaching}</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini-box"><span>Morning</span><p>${dayData.morning}</p></div>
+          <div class="mini-box"><span>Daytime</span><p>${dayData.daytime}</p></div>
+          <div class="mini-box"><span>Evening</span><p>${dayData.evening}</p></div>
+        </div>
+
+        <div class="card" style="background:var(--text-main); color:#FFF;">
+          <div class="section-title" style="color:var(--accent-subtle);">⚡ Unhinged Challenge</div>
+          <p style="font-size:13px; opacity:0.9;">${dayData.unhinged}</p>
+        </div>
+
+        <div class="card">
+          <div class="section-title">✍️ Private Journal Reflections</div>
+          ${dayData.questions.map((q, idx) => `
+            <div class="journal-field">
+              <label>${idx + 1}. ${q}</label>
+              <textarea rows="3" oninput="saveEntry('j_${currentDay}_${idx}', this.value)" placeholder="Write your unfiltered truth here...">${getSavedEntry('j_' + currentDay + '_' + idx)}</textarea>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (currentTab === 'couples') {
+      container.innerHTML = `
+        <div class="card">
+          <h1 style="font-family:var(--font-serif); font-size:24px;">Couples Convergence</h1>
+          <p class="day-subtitle">Shared reflections meant to be opened side-by-side.</p>
+        </div>
+        ${COUPLES.map(c => `
+          <div class="card">
+            <div class="section-title">Convergence #${c.id}: ${c.title}</div>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">${c.desc}</p>
+            <div class="journal-field">
+              <label>Partner A: ${c.qA}</label>
+              <textarea rows="3" oninput="saveEntry('c_${c.id}_a', this.value)" placeholder="Partner A reflection...">${getSavedEntry('c_' + c.id + '_a')}</textarea>
+            </div>
+            <div class="journal-field">
+              <label>Partner B: ${c.qB}</label>
+              <textarea rows="3" oninput="saveEntry('c_${c.id}_b', this.value)" placeholder="Partner B reflection...">${getSavedEntry('c_' + c.id + '_b')}</textarea>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    } else if (currentTab === 'os') {
+      container.innerHTML = `
+        <div class="card">
+          <h1 style="font-family:var(--font-serif); font-size:24px;">Personal Operating System</h1>
+          <p class="day-subtitle">Your enduring architecture built across the 30 days.</p>
+        </div>
+        <div class="card">
+          <div class="journal-field">
+            <label>Core Sovereignty Values</label>
+            <textarea rows="3" oninput="saveEntry('os_values', this.value)" placeholder="1. Presence over performance...">${getSavedEntry('os_values')}</textarea>
+          </div>
+          <div class="journal-field">
+            <label>Non-Negotiable Boundaries</label>
+            <textarea rows="3" oninput="saveEntry('os_boundaries', this.value)" placeholder="List your non-negotiable standards...">${getSavedEntry('os_boundaries')}</textarea>
+          </div>
+          <div class="journal-field">
+            <label>"Falling Back into Old Patterns" Emergency Protocol</label>
+            <textarea rows="3" oninput="saveEntry('os_protocol', this.value)" placeholder="1. Interoceptive scan. 2. Pause 3 seconds...">${getSavedEntry('os_protocol')}</textarea>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function getFallbackDay(num) {
+    return {
+      title: `Initiation Day ${num}`,
+      theme: `Deepening Phase ${Math.ceil(num/5)} principles inside ordinary life.`,
+      rigor: "🔵 PLAUSIBLE (Synthesized Research)",
+      teaching: `Day ${num} asks: Who would you become if you stopped recreating your past? Examine how subtle routines preserve old self-concepts. Every choice today is either a vote for your past identity or a vote for your future sovereign identity.`,
+      morning: "15 Min Silent Observation on today's core inquiry.",
+      daytime: "Pattern Interrupt: Break 3 automatic habits today.",
+      evening: "Review choices made today from past vs. future self-concept.",
+      unhinged: "Do one small thing today purely because it makes you feel alive.",
+      questions: [
+        `What past narrative did I catch myself repeating on Day ${num}?`,
+        "What would my future self do in this exact situation?",
+        "Where can I release control and trust my deeper awareness?"
+      ]
+    };
+  }
+
+  // LOCAL STORAGE
+  function getKey(id) {
+    return `awk_${currentProfile}_${id}`;
+  }
+
+  function getSavedEntry(id) {
+    return localStorage.getItem(getKey(id)) || '';
+  }
+
+  function saveEntry(id, val) {
+    localStorage.setItem(getKey(id), val);
+  }
+
+  // PROFILE SWITCHING & SECURITY
+  function promptSwitchProfile() {
+    const target = currentProfile === 'female' ? "His Edition (Male)" : "Her Edition (Female)";
+    document.getElementById('modal-desc').innerText = `Enter PIN to switch to ${target}.`;
+    document.getElementById('pin-field').value = '';
+    document.getElementById('pin-modal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('pin-modal').classList.remove('active');
+  }
+
+  function confirmSwitch() {
+    const input = document.getElementById('pin-field').value;
+    if (input === storedPin) {
+      closeModal();
+      currentProfile = currentProfile === 'female' ? 'male' : 'female';
+      renderChips();
+      renderView();
+    } else {
+      alert("Incorrect PIN. Default is 1234.");
+    }
+  }
+
+  window.onload = init;
+</script>
+</body>
+</html>
