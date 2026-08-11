@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>The 30-Day Awakening Project</title>
+<title>The 30-Day Awakening Project: 6D Universe Edition</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
   :root {
-    /* Feminine Default Palette */
-    --bg-main: #FFF5F8;
+    /* Feminine Default Palette - Cosmic Rose */
+    --bg-main: #FFF3F7;
     --card-bg: #FFFFFF;
     --text-main: #4A1D34;
     --text-muted: #834C68;
-    --accent: #DB2777;
-    --accent-subtle: #FCE7F3;
-    --border: #FBCFE8;
-    --header-bg: rgba(255, 255, 255, 0.9);
+    --accent: #E11D48;
+    --accent-subtle: #FFE4E6;
+    --border: #FECDD3;
+    --header-bg: rgba(255, 255, 255, 0.95);
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
   }
 
   .theme-male {
-    /* Masculine Palette */
-    --bg-main: #FBF8F3;
+    /* Masculine Palette - Cosmic Obsidian & Gold */
+    --bg-main: #F4F1EA;
     --card-bg: #FFFFFF;
-    --text-main: #2C1D11;
-    --text-muted: #6B5446;
-    --accent: #8C533C;
-    --accent-subtle: #EAD7C5;
-    --border: #D9CBBF;
-    --header-bg: rgba(251, 248, 243, 0.95);
+    --text-main: #1C1917;
+    --text-muted: #57534E;
+    --accent: #9A3412;
+    --accent-subtle: #FFEDD5;
+    --border: #E7E5E4;
+    --header-bg: rgba(244, 241, 234, 0.95);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -39,7 +39,7 @@
     background-color: var(--bg-main);
     color: var(--text-main);
     font-family: var(--font-sans);
-    line-height: 1.5;
+    line-height: 1.6;
     transition: background-color 0.4s ease, color 0.4s ease;
     padding-bottom: 60px;
   }
@@ -130,6 +130,11 @@
     box-shadow: 0 4px 15px rgba(0,0,0,0.02);
   }
 
+  .card-couples {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--accent-subtle) 100%);
+  }
+
   .day-header h1 {
     font-family: var(--font-serif);
     font-size: 26px;
@@ -147,7 +152,7 @@
   }
 
   .section-title {
-    font-serif: var(--font-serif);
+    font-family: var(--font-serif);
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 10px;
@@ -228,7 +233,7 @@
     background: #FFFFFF;
   }
 
-  /* Day Selector Drawer / Selector */
+  /* Day Selector Drawer */
   .day-selector {
     display: flex;
     overflow-x: auto;
@@ -256,6 +261,17 @@
     background: var(--accent);
     color: #FFFFFF;
     border-color: var(--accent);
+  }
+
+  .day-chip.is-couples {
+    border-color: var(--accent);
+    background: var(--accent-subtle);
+    color: var(--accent);
+  }
+
+  .day-chip.is-couples.active {
+    background: var(--accent);
+    color: #FFFFFF;
   }
 
   /* Modal */
@@ -293,6 +309,7 @@
     font-family: var(--font-serif);
     font-size: 20px;
     margin-bottom: 6px;
+    color: #1C1917;
   }
 
   .modal-card p {
@@ -335,13 +352,12 @@
 <body id="body-root">
 
   <header>
-    <span class="edition-badge" id="edition-badge">🌸 HER EDITION</span>
+    <span class="edition-badge" id="edition-badge">🌸 HER EDITION (6D COSMIC)</span>
     <button class="btn-switch" onclick="promptSwitchProfile()">🔒 Switch Profile</button>
   </header>
 
   <div class="nav-tabs">
-    <button class="tab-btn active" id="tab-journal-btn" onclick="setTab('journal')">30 Days</button>
-    <button class="tab-btn" id="tab-couples-btn" onclick="setTab('couples')">Couples</button>
+    <button class="tab-btn active" id="tab-journal-btn" onclick="setTab('journal')">30-Day Universe Curriculum</button>
     <button class="tab-btn" id="tab-os-btn" onclick="setTab('os')">Personal OS</button>
   </div>
 
@@ -373,76 +389,567 @@
   </div>
 
 <script>
+  // 30-DAY CURRICULUM ARCHITECTURE WITH INTEGRATED 6D UNIVERSE & EVERY 4TH DAY COUPLES CHALLENGE
   const CONTENT = {
     female: {
-      badge: "🌸 HER EDITION",
+      badge: "🌸 HER EDITION (6D COSMIC)",
       themeClass: "",
       days: {
         1: {
-          title: "Deconstructing the Performed Self",
-          theme: "Noticing where validation-seeking disguises itself as personality.",
-          rigor: "🟢 ESTABLISHED (Social Psychology)",
-          teaching: `For years, much of what you have called 'my personality' has actually been an elaborate, survival-adapted strategy to remain safe, liked, and validated. In feminine social conditioning, this often presents as hyper-vigilant charm, softness used as a shield, appeasement, or performing hyper-competence so no one can criticize you.
+          title: "Deconstructing the 3D Performed Self",
+          theme: "Stepping beyond linear 3D survival conditioning into 6D observer awareness.",
+          rigor: "🟣 6D COSMIC PHYSICS & QUANTUM IDENTITY",
+          isCouples: false,
+          teaching: `In standard 3D human existence, identity is constructed as an armor of survival—pleasing others, performing roles, and seeking external validation to stay safe within collective matrix timelines. 
 
-To wake up inside your own life, you must learn to distinguish between authentic desire and performed identity. Softness is not appeasement; true feminine softness is an open, unshakeable presence that stems from deep inner safety, not a tactic to prevent rejection.`,
-          morning: "10 Min Stillness: Notice every urge to check your phone or adjust your posture for approval. Label it gently: 'Performing.'",
-          daytime: "3-Second Audit: Before agreeing to a request today, pause 3 seconds. Ask: 'Am I saying this because it's true, or to manage their opinion of me?'",
+Through 6-dimensional awareness, you realize that your 3D personality is merely an avatar script. Awakening begins when you detach from the script and observe the performer. True feminine softness is not appeasement; it is unshakeable 6D sovereignty rooted in the unified fabric of the universe.`,
+          morning: "10 Min 6D Stillness: Observe your thoughts without identifying as them. Notice the space between observer and observed.",
+          daytime: "3-Second Matrix Audit: Before speaking or agreeing today, pause 3 seconds and ask: 'Is this true 6D soul desire or 3D conditioning?'",
           evening: "Unmasking Review: Write down 2 moments today where you felt the physical urge to appease.",
-          unhinged: "The Unbothered Walk: Walk 30% slower than usual through a public space with your hands relaxed at your sides and head high.",
+          unhinged: "The Unbothered Walk: Walk 30% slower than usual through a public space with hands relaxed and crown aligned to the cosmos.",
           questions: [
-            "What identity traits do I perform most frequently when I feel insecure?",
-            "In what relationships do I feel safe enough to completely stop performing?",
+            "What 3D identity traits do I perform most frequently when I feel insecure?",
+            "In what relationships do I feel 6D safe enough to completely drop my armor?",
             "What am I afraid would happen if I showed up as 20% less accommodating today?"
           ]
         },
         2: {
-          title: "Interoceptive Grounding & Emotional Hosting",
-          theme: "Shifting from being consumed by emotions to spacious hosting.",
-          rigor: "🟢 ESTABLISHED (Neuroscience)",
-          teaching: `Most people believe they are their thoughts and feelings. When anxiety arises, they say 'I am anxious.' Real awakening begins when you move from being the storm to becoming the spacious sky in which the storm occurs.
+          title: "Interoceptive Grounding & Energy Hosting",
+          theme: "Shifting from emotional reactivity to sovereign cosmic space holding.",
+          rigor: "🟢 ESTABLISHED (Neuroscience & Energy Flow)",
+          isCouples: false,
+          teaching: `Most people are tossed about by emotional weather, reacting instantly to every energetic shift in their environment. In 6-dimensional energy teachings, you are not the storm; you are the vast interdimensional container hosting the weather. 
 
-In feminine embodiment, emotional intelligence is not about controlling or suppressing emotion; it is about developing deep interoceptive capacity—the ability to physically feel sensation in the body without immediately labeling it as a disaster.`,
-          morning: "15-Min Body Scan: Lie flat. Locate physical tightness. Do not fix it. Say silently: 'I host you with permission.'",
-          daytime: "Emotion as Weather: When triggered today, close your eyes for 10 seconds. Describe the feeling purely as physical parameters.",
-          evening: "Somatic Tracking: Document the exact physical location in your body where you held stress today.",
+Develop deep interoceptive capacity—the ability to physically feel intense energetic frequencies in your body without immediately labeling them as emergencies or reacting outward.`,
+          morning: "15-Min Somatic Scan: Lie flat, locate energetic blockages, and breathe light directly into them.",
+          daytime: "Weather Translation: When triggered today, close your eyes for 10 seconds and describe the feeling purely as energetic parameters.",
+          evening: "Energy Leak Tracking: Document where your life force drained away needlessly today.",
           unhinged: "3-Minute Melodramatic Release: In private, physically exaggerate an emotion through expressive body movement, then instantly drop into total stillness.",
           questions: [
-            "What emotion do I routinely try to escape using distraction or busyness?",
-            "How does my body physically signal that I am entering a state of defense?",
-            "What would it look like to treat my emotional discomfort like an honored guest?"
+            "What emotional frequency do I routinely try to escape using busyness or distraction?",
+            "How does my physical body signal when my energy field is contracting in defense?",
+            "What would it look like to treat my emotional discomfort as an honored cosmic guest?"
+          ]
+        },
+        3: {
+          title: "The Architecture of Universal Attention",
+          theme: "Reclaiming awareness from digital noise and anchoring in the 6D eternal now.",
+          rigor: "🟢 ESTABLISHED (Cognitive Physics & Attention Dynamics)",
+          isCouples: false,
+          teaching: `Attention is the primary currency of creation across all dimensions. What you focus your awareness on collapses potential quantum timelines into your lived reality. 
+
+When your attention is fractured across thousands of digital notifications and social comparisons, your creative power is neutralized. Reclaim your awareness as a sovereign pillar of light.`,
+          morning: "Monotask Breathing: Focus entirely on the feeling of air entering your nostrils. Count each breath up to 10 with laser precision.",
+          daytime: "Digital Sunset Blocks: Set 2 hours today where your phone is locked away in another room.",
+          evening: "Attention Audit: Where did your awareness leak away needlessly today?",
+          unhinged: "15 Minutes of Total Silence: Sit facing a plain wall for 15 full minutes doing absolutely nothing.",
+          questions: [
+            "What digital habits or people consume my attention without offering value in return?",
+            "How does my energy feel when my attention is scattered vs laser-focused?",
+            "What reality would I manifest if I reclaimed 1 hour of deep focus every single day?"
+          ]
+        },
+        4: {
+          title: "Couples Convergence I: Opening the Sacred Field",
+          theme: "Jointly deconstructing masks and establishing an unjudgmental sanctuary.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #1)",
+          isCouples: true,
+          teaching: `Transformation accelerates exponentially when two sovereign beings form a conscious developmental field. Today is your first mandatory Couples Convergence. 
+
+You will face each other outside ordinary 3D roles to clear relational static and establish a sacred energetic container of absolute safety and mutual truth.`,
+          morning: "Solo preparation: Reflect on your hidden relational masks and performance habits.",
+          daytime: "Notice where you posture strength or compliance with your partner.",
+          evening: "COUPLE CONVERGENCE: Answer and share the prompts below eye-to-eye in sacred stillness.",
+          unhinged: "Hold silent eye contact with your partner for 3 full minutes without speaking or looking away.",
+          questions: [
+            "Partner A: What mask do you feel most exhausted wearing in your daily life right now?",
+            "Partner B: Is there any area of our relationship where you feel you need to perform for my approval?",
+            "Shared Reflection: How can we hold safer 6D space for each other's raw humanity moving forward?"
+          ]
+        },
+        5: {
+          title: "Sovereignty & Energetic Boundaries",
+          theme: "Transforming boundaries from defensive walls into sovereign energetic radiance.",
+          rigor: "🟢 ESTABLISHED (Behavioral Psychology & Energy Mechanics)",
+          isCouples: false,
+          teaching: `A true energetic boundary is not an angry wall or an ultimatum delivered to another person; it is the natural perimeter of your sovereign aura. 
+
+When you possess your energy completely, you state what you will and will not tolerate calmly, without needing to justify, over-explain, or apologize.`,
+          morning: "Boundary Affirmation: Ground into your lower belly and repeat: 'My energy field is sovereign and complete.'",
+          daytime: "The Clean No: Say 'No, I won't be able to do that' to one request today without giving a single excuse.",
+          evening: "Boundary Reflection: Notice if guilt arose after setting a clear boundary.",
+          unhinged: "Leave a text message on 'Read' for 4 hours without apologizing for the delay.",
+          questions: [
+            "Where in my life am I over-extending myself out of fear of disappointment?",
+            "What is one energetic boundary I need to set with myself regarding my time or energy?",
+            "Why do I feel compelled to justify my boundaries to others?"
+          ]
+        },
+        6: {
+          title: "Unmasking Shadow Projections & Mirror Worlds",
+          theme: "Integrating exiled traits by turning external judgments into inner gold.",
+          rigor: "🔵 PLAUSIBLE (Jungian Depth Psychology & Universal Reflection)",
+          isCouples: false,
+          teaching: `Whatever you intensely judge, envy, or fear in others is a direct mirror reflection of your own Shadow—the suppressed traits your Ego deemed unacceptable in 3D society. 
+
+Projection is the universe's feedback mechanism. When you clean the mirror and integrate the shadow, you retrieve immense lost power and expand your dimensional bandwidth.`,
+          morning: "Trigger Inventory: Bring to mind someone who irritates you deeply.",
+          daytime: "Projection Tracking: When you catch yourself judging someone today, ask: 'Where do I possess this exact trait or suppress its expression?'",
+          evening: "Shadow Journaling.",
+          unhinged: "Write a letter of gratitude to your darkest trigger, thanking them for showing you your suppressed power.",
+          questions: [
+            "What quality in other people do I judge most harshly?",
+            "What trait do I secretly envy in people who live boldly?",
+            "How can I integrate the healthy version of that trait into my own life?"
+          ]
+        },
+        7: {
+          title: "Anatomy of Emotional Complexes & Core Schemas",
+          theme: "Untangling present facts from past somatic memory loops.",
+          rigor: "🟢 ESTABLISHED (Cognitive Schema Theory & Somatic Memory)",
+          isCouples: false,
+          teaching: `An emotional complex is a cluster of intense feelings and memories centered around a core theme (abandonment, rejection, inadequacy). When triggered, you react not to the present moment, but to accumulated pain from past timelines.
+
+To dismantle a complex, catch the somatic flare-up and separate objective present fact from past emotional story.`,
+          morning: "Somatic Recall: Identify a recurring emotional reaction you had this week.",
+          daytime: "Fact vs. Story Audit: During a moment of irritation, write down ONLY objective facts on one side, and your mental story on the other.",
+          evening: "Complex Analysis.",
+          unhinged: "Speak your biggest recurring insecurity out loud in front of a mirror while maintaining eye contact until the urge to look away subsides.",
+          questions: [
+            "What is my most frequent emotional trigger in relationships?",
+            "How old do I feel when that trigger is activated?",
+            "What would change if I stopped reacting from that childhood schema?"
+          ]
+        },
+        8: {
+          title: "Couples Convergence II: The Appreciation Exchange",
+          theme: "Specific recognition and clearing subtle resentments in partnership.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #2)",
+          isCouples: true,
+          teaching: `General praise is nice, but specific recognition alters relational chemistry instantly. Today is your Day 8 Couples Convergence. 
+
+You will name specific, unacknowledged contributions your partner makes and clear any micro-resentments sitting in your shared space.`,
+          morning: "Reflect on silent contributions your partner makes daily.",
+          daytime: "Notice where appreciation has been withheld.",
+          evening: "COUPLE CONVERGENCE: Complete the appreciation exchange prompts together.",
+          unhinged: "Whisper 3 deep appreciations to your partner that you have never voiced before.",
+          questions: [
+            "Partner A & B: Name one specific thing your partner did recently that you haven't thanked them for.",
+            "Partner A & B: Say it out loud to them now before documenting your reflections here.",
+            "Shared Reflection: How does receiving specific appreciation shift your physical body and emotional state?"
+          ]
+        },
+        9: {
+          title: "Reclaiming the Rejected Feminine & Wild Intuition",
+          theme: "Integrating sensuality, unquantifiable feeling, and sacred play.",
+          rigor: "🟣 PHILOSOPHICAL (Archetypal Psychology & Energy Flow)",
+          isCouples: false,
+          teaching: `In a hyper-rational society, aspects of the authentic feminine—intuition, wild play, sensuality, and deep feeling—are suppressed. You may have learned to rely solely on intellect and control to survive.
+
+Reclaiming the rejected feminine means giving yourself permission to feel deeply, move intuitively, and experience pleasure without needing to earn it through productivity.`,
+          morning: "Intuitive Movement: Put on music and move your body for 10 minutes with eyes closed, letting sensation direct your movement.",
+          daytime: "Sensory Awareness: Notice the physical textures, scents, and pleasures available in mundane moments today.",
+          evening: "Journal on sensuality and pleasure.",
+          unhinged: "Dance completely uninhibitedly in your living room for 5 minutes with no audience.",
+          questions: [
+            "What part of my expressive, playful self did I suppress to be taken seriously?",
+            "How do I feel about experiencing pleasure without productivity attached?",
+            "How can I honor my physical intuition today?"
+          ]
+        },
+        10: {
+          title: "Memory Reconsolidation & Past Timeline Cleansing",
+          theme: "Altering the emotional charge of past memories through present neuroplasticity.",
+          rigor: "🟢 ESTABLISHED (Neuroscience of Memory Reconsolidation)",
+          teaching: `Neuroscience proves memory is not a fixed video recording; every time a memory is recalled, it becomes malleable. This window allows you to reconsolidate the memory with new emotional meaning and somatic safety.
+
+You are not bound by past timelines unless you keep reactivating their old emotional charge.`,
+          morning: "Safe Memory Recall: Bring up a painful past memory while keeping your body deeply relaxed.",
+          daytime: "Story Reframing: Re-write a painful narrative from your past through the lens of wisdom gained.",
+          evening: "Document the shift in emotional charge.",
+          unhinged: "Write down an old painful story about yourself on paper, then safely burn or tear it up.",
+          questions: [
+            "What story about my past am I using as an excuse for my current limitations?",
+            "How has that past trial prepared me for my current strength?",
+            "Who am I when I stop defining myself by what happened to me?"
+          ]
+        },
+        11: {
+          title: "The Delayed Experience Principle & Quantum Momentum",
+          theme: "Understanding that current reality is the delayed harvest of past choices.",
+          rigor: "🟢 ESTABLISHED (Behavioral Feedback Systems & Quantum Physics)",
+          teaching: `Your current physical circumstances do not represent your current state of consciousness; they represent the delayed harvest of past habits and thoughts. 
+
+Understanding this feedback loop prevents discouragement when changes aren't instantly visible in your outer world. Focus on behaving consistently as your new self today.`,
+          morning: "Momentum Meditation: Remind yourself that today's actions seed future reality.",
+          daytime: "Identity Voting: Cast 5 deliberate votes today for your future identity through small choices.",
+          evening: "Track your identity votes.",
+          unhinged: "Act entirely like the person you are becoming for 3 full hours today.",
+          questions: [
+            "Where am I expecting immediate results instead of trusting compounding action?",
+            "What old momentum am I still clearing out of my life?",
+            "What choices today will guarantee a transformed reality 6 months from now?"
+          ]
+        },
+        12: {
+          title: "Couples Convergence III: Values & Sovereignty Alignment",
+          theme: "Comparing core values and turning differences into complementary strengths.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #3)",
+          isCouples: true,
+          teaching: `When two sovereign individuals align their core values, their joint creative output multiplies. Today is your Day 12 Couples Convergence. 
+
+You will review your core values side-by-side to ensure your individual sovereignty fuels your shared journey rather than causing friction.`,
+          morning: "Reflect on your personal core values and non-negotiables.",
+          daytime: "Observe where your daily actions align with your stated values.",
+          evening: "COUPLE CONVERGENCE: Complete the values alignment prompts together.",
+          unhinged: "Write down your partner's top 3 core values from memory and share them.",
+          questions: [
+            "Partner A & B: Where do our individual values naturally overlap?",
+            "Partner A & B: Where do they differ—and is that difference a conflict or a complementary strength?",
+            "Shared Reflection: How can we honor each other's individual sovereignty while growing together?"
+          ]
+        },
+        13: {
+          title: "Dissolving Narrative Identity & Forgiveness",
+          theme: "Releasing resentment as an act of absolute self-sovereignty.",
+          rigor: "🟢 ESTABLISHED (Clinical Forgiveness & Allostatic Load)",
+          teaching: `Resentment is the continuous re-poisoning of your own nervous system for someone else's past mistake. Holding a grudge keeps you bound to the person or event that hurt you.
+
+Forgiveness is not exonerating their behavior; it is cutting the energetic tether that keeps your identity chained to past injury.`,
+          morning: "Tether-Cutting Visualization: Visualize cutting energetic cords connecting you to past grudges.",
+          daytime: "Resentment Catch: Notice when an old grudge surfaces today and declare: 'I release this debt.'",
+          evening: "Journal on emotional freedom.",
+          unhinged: "Write an honest forgiveness letter to someone who hurt you, then archive it privately without sending.",
+          questions: [
+            "Who am I holding resentment against, and what is it costing my body?",
+            "How does holding onto past anger serve my ego?",
+            "What becomes possible when I reclaim the energy tied up in old grudges?"
+          ]
+        },
+        14: {
+          title: "Radical Acceptance & Quantum Surrender",
+          theme: "Stopping the fight against present reality to unlock transformative power.",
+          rigor: "🟢 ESTABLISHED (DBT Radical Acceptance & Systems Physics)",
+          teaching: `Suffering equals pain multiplied by resistance. When you fight reality as it currently exists, you drain the energy required to transform it.
+
+Radical acceptance is not passive resignation; it is the calm acknowledgment of facts so you can act with precision from a state of total composure.`,
+          morning: "Surrender Breathwork: Exhale deeply while relaxing all muscle tension.",
+          daytime: "It Is What It Is: When faced with an inconvenience today, say: 'This is what is happening right now. How do I choose to respond?'",
+          evening: "Review resistance levels.",
+          unhinged: "Spend 20 minutes sitting with an uncomfortable situation without trying to fix or change it instantly.",
+          questions: [
+            "What current reality am I wasting energy fighting against?",
+            "What is the difference between resignation and radical acceptance?",
+            "How does accepting the present moment liberate my power to act?"
+          ]
+        },
+        15: {
+          title: "The Architecture of Assumption (Neville Goddard & 6D Reality)",
+          theme: "Living from the felt state of the desire fulfilled across quantum timelines.",
+          rigor: "🔵 PLAUSIBLE (Cognitive Mental Rehearsal & Quantum Manifestation)",
+          isCouples: false,
+          teaching: `Neville Goddard taught that to transform your reality, you must assume the feeling of the wish fulfilled. Psychologically, mental rehearsal alters neural pathways and primes the Reticular Activating System to notice opportunity.
+
+Do not wait for outer evidence to feel worthy, magnetic, or secure. Embody the internal state first.`,
+          morning: "Assumption Visualization: Spend 10 minutes feeling the exact physical sensation of having achieved your vision.",
+          daytime: "Living From the End: Walk, speak, and make choices today as if your transformation is already complete.",
+          evening: "Track shifts in confidence.",
+          unhinged: "Buy one small high-quality item or object that represents your future self and place it where you see it daily.",
+          questions: [
+            "How does the future version of myself walk, breathe, and carry her body?",
+            "What internal state am I delaying until outer conditions change?",
+            "What assumption can I embody right now?"
+          ]
+        },
+        16: {
+          title: "Couples Convergence IV: Future Vision & Leadership Alignment",
+          theme: "Aligning shared 12-month trajectories and mutual support systems.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #4)",
+          isCouples: true,
+          teaching: `When two partners consciously upgrade their identity and vision simultaneously, the relationship becomes an exponential catalyst for growth. Today is your Day 16 Couples Convergence. 
+
+You will align your future self-concepts and map out your shared 12-month vision.`,
+          morning: "Reflect on your personal trajectory and upcoming life season.",
+          daytime: "Hold space for your partner's evolving identity and ambitions.",
+          evening: "COUPLE CONVERGENCE: Complete the future vision prompts together.",
+          unhinged: "Plan an intentional future-self vision date together with zero distractions.",
+          questions: [
+            "Partner A & B: What is your vision for our shared life 12 months from now?",
+            "Partner A & B: How can I better support your personal sovereignty and goals?",
+            "Shared Reflection: What shared commitment will anchor our future trajectory?"
+          ]
+        },
+        17: {
+          title: "Self-Concept & Identity Re-Patterning",
+          theme: "Upgrading core subconscious identity scripts from trying to being.",
+          rigor: "🟢 ESTABLISHED (Identity-Based Habit Theory)",
+          teaching: `Behavioral change fails when it opposes your core self-concept. If you view yourself as 'someone who struggles with boundaries,' no amount of willpower will fix it long-term.
+
+Upgrading your self-concept requires shifting your internal declaration from 'I am trying to be...' to 'I am the kind of person who...'.`,
+          morning: "Identity Declaration: Write down 3 core declarations of your new self-concept.",
+          daytime: "Identity Behavior Match: Ensure every choice today aligns with your new self-concept declarations.",
+          evening: "Self-concept audit.",
+          unhinged: "Introduce yourself or act in a new setting entirely from your upgraded self-concept.",
+          questions: [
+            "What outdated label about myself do I need to permanently retire?",
+            "What is my new core declaration of who I am?",
+            "How do my habits reflect my upgraded self-concept?"
+          ]
+        },
+        18: {
+          title: "Hermetic Principle of Polarity & Rhythm",
+          theme: "Navigating natural life cycles and energy tides without losing center.",
+          rigor: "🟣 PHILOSOPHICAL (Hermetic Philosophy & Systems Theory)",
+          teaching: `The Hermetic principles of Polarity and Rhythm state that everything has dual poles and moves in natural tides. 
+
+When you understand Rhythm, you do not panic when energy drops or winter cycles arrive. You stay centered at the neutral fulcrum, knowing that every ebb precedes a flow.`,
+          morning: "Fulcrum Meditation: Visualize yourself standing at the immovable center of a swinging pendulum.",
+          daytime: "Non-Attachment Practice: Accept emotional highs and lows today with equal composure.",
+          evening: "Reflect on natural rhythms.",
+          unhinged: "Intentionally break a rigid daily routine to prove your internal adaptability.",
+          questions: [
+            "Where in my life am I resisting a natural low tide or rest cycle?",
+            "How can I remain centered when external circumstances shift rapidly?",
+            "What is the higher lesson in my current life season?"
+          ]
+        },
+        19: {
+          title: "Hermetic Principle of Cause & Effect",
+          theme: "Moving from being an effect in the matrix to becoming primary cause.",
+          rigor: "🟢 ESTABLISHED (Agency & Locus of Control)",
+          teaching: `Most people live as effects—reacting to weather, news, moods, and opinions. Living as a Cause means recognizing that you are the primary generator of your internal state and outer direction.
+
+Mastery is choosing to cause your reality rather than perpetually suffering its effects.`,
+          morning: "Causation Commitment: Declare: 'I am the cause of my state today.'",
+          daytime: "Zero Complaint Challenge: Spend the entire day without complaining once out loud or in writing.",
+          evening: "Review moments of causation vs reaction.",
+          unhinged: "Take full responsibility for a minor mistake or conflict today without making a single excuse.",
+          questions: [
+            "Where am I still acting like a victim of my circumstances?",
+            "How can I step into primary causation in my career or relationship?",
+            "What choice can I make today that will cause an upgraded outcome?"
+          ]
+        },
+        20: {
+          title: "Couples Convergence V: Environmental & Habit Co-Creation",
+          theme: "Designing shared living spaces and daily protocols for peak coherence.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #5)",
+          isCouples: true,
+          teaching: `Transformation becomes real when translated into everyday actions, physical environments, and mutual habits. Today is your Day 20 Couples Convergence. 
+
+You will design your shared living space and daily rituals to support your joint evolution.`,
+          morning: "Reflect on environmental friction in your shared spaces.",
+          daytime: "Identify habits that drain or elevate your household energy.",
+          evening: "COUPLE CONVERGENCE: Complete the habit co-creation prompts together.",
+          unhinged: "Clean and organize a shared space in your home together into a luxury sanctuary.",
+          questions: [
+            "Partner A & B: What daily habit or environmental change should we make in our home?",
+            "Partner A & B: What shared boundary will protect our sanctuary moving forward?",
+            "Shared Reflection: How does our physical environment reflect our combined consciousness?"
+          ]
+        },
+        21: {
+          title: "The Synchronicity Laboratory & Epistemic Rigor",
+          theme: "Exploring meaningful coincidences with both wonder and critical thinking.",
+          rigor: "🔵 PLAUSIBLE / ⚪ SYMBOLIC (Jungian Synchronicity & Logic)",
+          teaching: `Synchronicity refers to meaningful coincidences that carry personal significance. While the rational mind looks for probability, the intuitive mind recognizes symbolic meaning.
+
+Maintain epistemic balance: enjoy wonder and symbolic meaning without abandoning critical thinking or succumbing to confirmation bias.`,
+          morning: "Open Awareness Scan: Set an intention to notice recurring symbols or patterns today.",
+          daytime: "Log any unusual synchronicities in a notebook.",
+          evening: "Apply logical verification to your observations.",
+          unhinged: "Follow a harmless intuitive hunch today (take a new route, buy a book at random) and document the result.",
+          questions: [
+            "What recurring symbol or theme has been appearing in my life lately?",
+            "How do I distinguish genuine intuition from confirmation bias?",
+            "What meaning can I assign to today's events that serves my growth?"
+          ]
+        },
+        22: {
+          title: "Radical Visibility & Taking Up Space",
+          theme: "Shedding the fear of being seen in your full magnitude.",
+          rigor: "🟢 ESTABLISHED (Behavioral Exposure Therapy)",
+          teaching: `Conditioning often teaches women that safety lies in staying small, quiet, and unbothered. But smallness is an insult to your potential.
+
+Taking up space means allowing your voice, beauty, intelligence, and presence to be felt fully without shrinking back or apologizing for your magnitude.`,
+          morning: "Posture & Voice Alignment: Stand tall, breathe deeply, and practice speaking from your diaphragm.",
+          daytime: "Speak First: In meetings or conversations today, offer your thoughts first without waiting to be invited.",
+          evening: "Reflect on visibility resistance.",
+          unhinged: "Take yourself on a luxurious solo date in a public space, dressing in an outfit that makes you feel completely magnetic.",
+          questions: [
+            "Where am I still shrinking back to avoid making others uncomfortable?",
+            "What am I afraid will happen if I become completely visible?",
+            "How can I take up space with grace and unshakeable confidence today?"
+          ]
+        },
+        23: {
+          title: "Feminine Magnetism & Quantum Receptivity",
+          theme: "Drawing life to you effortlessly through self-possession and reception.",
+          rigor: "🟣 PHILOSOPHICAL (Archetypal Embodiment & Magnetics)",
+          teaching: `Magnetism is the antithesis of desperate chasing. Chasing stems from lack; magnetism stems from total self-possession and receptivity.
+
+When you are deeply anchored in your worth, relaxed in your body, and open to receiving, opportunities, relationships, and abundance naturally gravitate toward your orbit.`,
+          morning: "Receptivity Meditation: Open your chest, soften your stomach, and visualize receiving life's gifts effortlessly.",
+          daytime: "Practice Receptivity: Accept every compliment, gift, or offer of help today with a simple 'Thank you'—no deflection.",
+          evening: "Reflect on ease vs struggle.",
+          unhinged: "Spend an entire afternoon doing activities purely for joy, refusing to justify productivity.",
+          questions: [
+            "Where in my life am I over-working or chasing out of insecurity?",
+            "How comfortable am I receiving help, love, or gifts without needing to repay immediately?",
+            "What does effortless magnetism feel like in my body?"
+          ]
+        },
+        24: {
+          title: "Couples Convergence VI: Deep Shadow & Fear Sharing",
+          theme: "Revealing hidden vulnerabilities to deepen intimacy and trust.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #6)",
+          isCouples: true,
+          teaching: `True intimacy is standing before your partner completely unmasked. Today is your Day 24 Couples Convergence, where you share deeper shadow material and hidden fears in sacred trust.`,
+          morning: "Reflect on hidden fears or insecurities you rarely voice.",
+          daytime: "Observe where you posture perfection instead of humanity.",
+          evening: "COUPLE CONVERGENCE: Complete the deep vulnerability prompts together.",
+          unhinged: "Share one embarrassing shadow thought with your partner without defending it.",
+          questions: [
+            "Partner A & B: What shadow aspect or fear do you worry would make your partner love you less?",
+            "Partner A & B: How can we hold safer space for each other's imperfections?",
+            "Shared Reflection: What shifted in your connection after revealing this truth?"
+          ]
+        },
+        25: {
+          title: "Sacred Geometry & Patterns of Nature",
+          theme: "Observing mathematical order and aesthetic harmony in existence.",
+          rigor: "🟢 ESTABLISHED (Biophilic Design & Mathematics)",
+          teaching: `From the Fibonacci spiral in shells to the golden ratio in art and human proportions, nature operates on exquisite mathematical order.
+
+Contemplating sacred geometry reminds us that existence is not chaotic randomness, but an interconnected tapestry of beauty, structure, and rhythm.`,
+          morning: "Nature Pattern Scan: Spend 15 minutes observing the geometry of plants or nature outdoors.",
+          daytime: "Aesthetic Design: Organize your personal desk or space using clean, harmonious aesthetic proportions.",
+          evening: "Journal on awe and order.",
+          unhinged: "Draw or sketch a mandala or geometric pattern by hand for 20 minutes in total silence.",
+          questions: [
+            "Where can I introduce more aesthetic order and beauty into my environment?",
+            "How does contemplating nature's patterns soothe my nervous system?",
+            "What does sacred harmony mean in my daily life?"
+          ]
+        },
+        26: {
+          title: "The Alchemy of Solitude & Silence",
+          theme: "Cultivating rich inner stillness as an unshakeable anchor.",
+          rigor: "🟢 ESTABLISHED (Mindfulness Neuroscience & Solitude)",
+          teaching: `In solitude, without digital noise or social audiences, you meet your unadulterated soul. Silence cleanses the nervous system of external static.
+
+A woman who loves her own solitude can never be manipulated, because she never stays in toxic places out of fear of being alone.`,
+          morning: "30 Minutes of Silence: Sit without books, phones, or guidance in pure quiet.",
+          daytime: "Silent Lunch: Eat your meal in absolute silence, savoring every flavor.",
+          evening: "Reflect on inner stillness.",
+          unhinged: "Spend an entire evening from sunset to bed with zero digital screens or spoken words.",
+          questions: [
+            "How comfortable am I being completely alone with my own thoughts?",
+            "What insights emerge when I quiet the external noise?",
+            "How can I protect moments of sacred silence in my weekly routine?"
+          ]
+        },
+        27: {
+          title: "Integrating Softness & Power",
+          theme: "Embodying the synthesis of strength without hardness and softness without weakness.",
+          rigor: "🟣 PHILOSOPHICAL (Archetypal Integration)",
+          teaching: `The ultimate maturity of feminine power is the synthesis of opposites: soft heart, strong spine. 
+
+You do not need to become cold, cynical, or hardened to protect yourself; nor do you need to become naive or passive to remain soft. Softness is your warmth; sovereignty is your boundaries.`,
+          morning: "Spine & Heart Meditation: Feel a strong, straight spine and an open, warm heart center.",
+          daytime: "Warm Authority: Handle a difficult interaction today with calm, unshakeable firmness wrapped in gentle warmth.",
+          evening: "Reflect on balanced power.",
+          unhinged: "Express deep vulnerability to someone while holding an unshakeable physical boundary.",
+          questions: [
+            "Where have I confused hardness with strength?",
+            "Where have I confused softness with submission?",
+            "How can I embody both soft warmth and fierce standards simultaneously?"
+          ]
+        },
+        28: {
+          title: "Couples Convergence VII: The Ritual of Renewal",
+          theme: "Honoring the journey and locking in mutual vows for the future.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #7)",
+          isCouples: true,
+          teaching: `As you near the completion of the 30-day journey, today is your Day 28 Couples Convergence—a sacred ritual of renewal, celebrating growth and sealing your partnership vows.`,
+          morning: "Reflect on your partner's growth over the past 28 days.",
+          daytime: "Prepare a meaningful space for evening reflection.",
+          evening: "COUPLE CONVERGENCE: Complete the renewal ritual prompts together.",
+          unhinged: "Write a short poem or heartfelt declaration of honor for your partner and read it aloud.",
+          questions: [
+            "Partner A & B: What are you most proud of in your partner's transformation during this journey?",
+            "Partner A & B: What is one new vow you make to support our shared future?",
+            "Shared Reflection: How has our relational field upgraded across these weeks?"
+          ]
+        },
+        29: {
+          title: "Future Self Letter & Identity Sealing",
+          theme: "Writing to the version of you who will live this transformation.",
+          rigor: "🟢 ESTABLISHED (Prospective Psychology & Identity)",
+          teaching: `Today you seal your new identity. Writing a letter to your future self 1 year from now anchors your commitments and sets a trajectory for continued growth.
+
+Acknowledge how far you have come in 29 days, and declare who you are continuing to become.`,
+          morning: "Future Self Writing: Spend 30 minutes writing a letter from your future self 1 year ahead.",
+          daytime: "Seal the Letter: Put it in a sealed envelope or secure digital folder.",
+          evening: "Reflect on your 30-day evolution.",
+          unhinged: "Record a 3-minute video message to your future self speaking with absolute authority and conviction.",
+          questions: [
+            "What am I most proud of shedding over these 30 days?",
+            "What non-negotiable standards am I taking with me into the future?",
+            "What is my message of love and strength to my future self?"
+          ]
+        },
+        30: {
+          title: "The Final Initiation & Dual Transition Ritual",
+          theme: "Symbolic death of the old identity and initiation into 6D conscious living.",
+          rigor: "⚪ SYMBOLIC / 🟣 PHILOSOPHICAL (Initiation Rites & Dual Convergence)",
+          isCouples: true,
+          teaching: `You have completed the 30-Day Awakening Project. You are no longer sleepwalking through life or unconsciously recreating your past. 
+
+Day 30 is your final initiation into living as a fully awake, magnetic, sovereign, and deeply embodied woman, completed in dual convergence with your partner.`,
+          morning: "Sacred Preparation: Take a slow bath or shower, treating it as a ceremonial cleansing.",
+          daytime: "Complete your Personal Operating System in the final tab.",
+          evening: "FINAL INITIATION RITUAL & DUAL CONVERGENCE: Celebrate and seal your awakening together.",
+          unhinged: "Perform a personal ritual: light a candle, state your new identity out loud, and blow out the flame to mark the transition.",
+          questions: [
+            "Who am I now that I have stopped recreating my past?",
+            "How will I embody awakening inside ordinary life every day?",
+            "What is my vow of self-trust and partnership moving forward?"
           ]
         }
       }
     },
     male: {
-      badge: "🤎 HIS EDITION",
+      badge: "🤎 HIS EDITION (6D COSMIC)",
       themeClass: "theme-male",
       days: {
         1: {
-          title: "Deconstructing the Drifting Masculine",
+          title: "Deconstructing the Drifting 3D Male",
           theme: "Recognizing reactiveness, passive compliance, and hidden apathy.",
-          rigor: "🟢 ESTABLISHED (Behavioral Psychology)",
-          teaching: `A vast majority of men move through life in a state of quiet, reactive drift. They wake up to alarms set by external demands, respond to emails sent by other people's priorities, pacify dissatisfaction with digital dopamine, and confuse providing maintenance with living with purpose.
+          rigor: "🟣 6D COSMIC PHYSICS & SOVEREIGN AGENCY",
+          isCouples: false,
+          teaching: `A vast majority of men move through life in a state of quiet, reactive drift. They wake up to alarms set by external demands, respond to emails driven by other people's priorities, pacify dissatisfaction with digital dopamine, and confuse providing maintenance with living with 6D purpose.
 
-Masculine awakening is not hyper-aggressive hustle or emotional suppression. It begins with stark honesty: Where have you surrendered your agency? Grounded masculinity is the capacity to stand anchored in your own presence, making deliberate choices.`,
-          morning: "10 Min Grounded Stillness: Sit upright, feet flat on the floor, spine erect. Hold unshakeable posture while observing mind chatter.",
+Masculine awakening begins with stark honesty: Where have you surrendered your agency? Grounded masculinity is the capacity to stand anchored in your own presence, making deliberate, sovereign choices.`,
+          morning: "10 Min Grounded Stillness: Sit upright, spine erect. Hold unshakeable posture while observing mind chatter.",
           daytime: "Reactivity Stop-Sign: Whenever you feel rushed or defensive today, wait 5 full seconds before responding. Own the space between impulse and action.",
           evening: "Agency Audit: List every commitment made today. Mark whether it was deliberate choice (C) or passive compliance (P).",
-          unhinged: "The Silent Stance: Enter a store or lobby, walk to the center, stop, and stand still with complete composure for 15 seconds without checking your phone.",
+          unhinged: "The Silent Stance: Enter a store or lobby, stop, and stand still with complete composure for 15 seconds without checking your phone.",
           questions: [
             "Where in my life am I currently waiting for things to change without taking direct action?",
-            "How do I use subtle distractions (scrolling, news, routine) to avoid feeling my own lack of direction?",
+            "How do I use subtle distractions to avoid feeling my own lack of direction?",
             "What would my life look like if I stopped seeking passive comfort as my primary goal?"
           ]
         },
         2: {
-          title: "Interoceptive Grounding & Emotional Armor",
-          theme: "Breaking the habit of turning emotional sensation into mental anger or numbness.",
-          rigor: "🟢 ESTABLISHED (Affective Neuroscience)",
-          teaching: `Men are socially trained to handle uncomfortable emotions in two ways: suppressing them into stoic numbness, or converting them instantly into frustration or workaholic overdrive. Both strategies stem from physical cowardice—a fear of feeling vulnerable bodily sensations.
+          title: "Interoceptive Grounding & Masculine Armor",
+          theme: "Breaking the habit of turning emotional sensation into anger or numbness.",
+          rigor: "🟢 ESTABLISHED (Affective Neuroscience & Somatic Armor)",
+          isCouples: false,
+          teaching: `Men are socially trained to handle uncomfortable emotions in two ways: suppressing them into stoic numbness, or converting them instantly into frustration or workaholic overdrive. Both stem from physical cowardice—a fear of feeling vulnerable bodily sensations.
 
 Real masculine strength is not the absence of feeling; it is the capacity to hold strong emotional voltage without collapsing or lashing out.`,
-          morning: "15-Min Pelvic Breathwork: Deep abdominal breathing into the pelvis. Feel physical expansion and contraction without commentary.",
+          morning: "15-Min Pelvic Breathwork: Deep abdominal breathing into the pelvis. Feel physical expansion without commentary.",
           daytime: "Notice the First Clench: Catch the moment your shoulders, jaw, or stomach tighten today. Consciously drop your shoulders and release the belly.",
           evening: "Somatic De-Armoring: Review stress triggers from today and identify where you physically armored your body.",
           unhinged: "The Cold Shower Stoic: Take a 2-minute ice-cold shower. You are forbidden to gasp or tense your face. Maintain slow, steady breathing.",
@@ -451,15 +958,484 @@ Real masculine strength is not the absence of feeling; it is the capacity to hol
             "When I feel overwhelmed, do I tend to shut down physically or attack verbally?",
             "What does my body feel like when I am completely grounded and calm?"
           ]
+        },
+        3: {
+          title: "Sovereign Focus & Purpose Alignment",
+          theme: "Cutting out digital dopamine to channel masculine 6D drive.",
+          rigor: "🟢 ESTABLISHED (Dopamine Dynamics & Executive Focus)",
+          isCouples: false,
+          teaching: `Modern men are exhausted not from hard work, but from cheap, friction-free dopamine hits. Scrolling, news, and endless distraction drain the drive required to build meaningful work and purpose.
+
+Mastering your focus is the foundation of masculine self-respect. When you control your attention, you direct your life force.`,
+          morning: "15 Minutes Unplugged Movement: Pushups, stretching, or walking in silence without music or podcasts.",
+          daytime: "Dopamine Fast: No social media, news, or entertainment content for 6 hours straight.",
+          evening: "Focus Review: Document how your mental clarity shifted without constant digital inputs.",
+          unhinged: "Work for 2 straight hours on your most important project with your phone turned completely off in another room.",
+          questions: [
+            "What cheap dopamine habits are draining my ambition?",
+            "What is the single most important purpose goal I am currently putting off?",
+            "How does my focus affect my self-respect?"
+          ]
+        },
+        4: {
+          title: "Couples Convergence I: Holding Sovereign Space",
+          theme: "Developing unshakeable emotional presence and safety for your partner.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #1)",
+          isCouples: true,
+          teaching: `In relationships, a man's greatest gift is often not solving his partner's problems, but holding a calm, grounded, and unshakeable presence while she experiences emotional weather. 
+
+Today is your first Couples Convergence. Practice being an immovable anchor of safety and truth.`,
+          morning: "Grounding Exercise: Feel your roots into the earth; practice being immovable.",
+          daytime: "Active Listening: Listen to someone today without interrupting or offering advice.",
+          evening: "COUPLE CONVERGENCE: Complete the holding space prompts together.",
+          unhinged: "Sit in eye contact with your partner for 3 full minutes in complete silence.",
+          questions: [
+            "Partner A & B: What mask do you feel most exhausted wearing in your daily life right now?",
+            "Partner A & B: Is there any area of our relationship where you feel you need to perform for my approval?",
+            "Shared Reflection: How can I better hold calm, unshakeable space for your emotional processing?"
+          ]
+        },
+        5: {
+          title: "Unmasking the 'Nice Guy' & Appeasement",
+          theme: "Dismantling passive appeasement to cultivate genuine integrity.",
+          rigor: "🟢 ESTABLISHED (Clinical Psychology & Integrity)",
+          isCouples: false,
+          teaching: `The 'Nice Guy' mask is not genuine kindness; it is a covert contract. It is the habit of hiding your true desires, avoiding conflict, and pleasing others in the secret hope that they will give you approval or love.
+
+Integrity requires replacing passive appeasement with honest, grounded truth. True strength is comfortable with healthy conflict when standing for what is right.`,
+          morning: "Integrity Audit: Identify where you routinely say 'yes' when you mean 'no'.",
+          daytime: "Direct Communication: Give a direct, honest answer today without softening it with fake enthusiasm or excuses.",
+          evening: "Reflect on the fear of disapproval.",
+          unhinged: "Disagree calmly and respectfully with an opinion in a group conversation without apologizing for your stance.",
+          questions: [
+            "Where in my life am I being overly nice to avoid conflict?",
+            "What covert contracts am I running in my relationship or job?",
+            "How can I express my needs with clear, grounded firmness?"
+          ]
+        },
+        6: {
+          title: "Shadow Work & Repressed Aggression",
+          theme: "Channeling primal drive into constructive discipline and protection.",
+          rigor: "🔵 PLAUSIBLE (Jungian Archetype Theory & Drive Integration)",
+          isCouples: false,
+          teaching: `The Shadow of the masculine often holds repressed aggression, wild ambition, or competitive drive that was shamed in youth. 
+
+Repressed aggression turns inward as depression, passivity, or passive-aggressive outbursts. Integrated aggression becomes healthy drive, boundaries, and honorable protection.`,
+          morning: "Primal Movement: 20 minutes of intense physical exercise (lifting, sprinting, heavy bag).",
+          daytime: "Direct Action: Confront an uncomfortable task or email today that you have been avoiding out of fear.",
+          evening: "Journal on integrated drive.",
+          unhinged: "Go for a hard run or workout in the rain or cold without complaining.",
+          questions: [
+            "Where have I suppressed my natural ambition or competitive drive?",
+            "How does my shadow aggression leak out passively?",
+            "How can I channel my energy into honorable protection and creation?"
+          ]
+        },
+        7: {
+          title: "Inner Authority vs. External Validation",
+          theme: "Establishing an unshakeable internal benchmark for success and honor.",
+          rigor: "🟢 ESTABLISHED (Self-Determination Theory & Internal Locus)",
+          isCouples: false,
+          teaching: `A man who relies on external validation is easily controlled. If a boss's praise or a partner's mood dictates your self-worth, you lack inner authority.
+
+Developing inner authority means setting your own standards of honor, competence, and integrity, and evaluating yourself strictly against those benchmarks.`,
+          morning: "Standards Declaration: Write down 3 personal standards you commit to upholding.",
+          daytime: "Self-Evaluation: Assess your work today based solely on your own standards, ignoring public praise or lack thereof.",
+          evening: "Journal on internal benchmarks.",
+          unhinged: "Complete a difficult physical or mental feat in total secrecy without telling a single person about it.",
+          questions: [
+            "Whose validation am I still seeking?",
+            "What are my personal standards of honor and competence?",
+            "How do I evaluate my own success independently of external opinions?"
+          ]
+        },
+        8: {
+          title: "Couples Convergence II: Appreciation & Relational Chemistry",
+          theme: "Naming specific contributions and clearing unspoken friction.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #2)",
+          isCouples: true,
+          teaching: `Specific appreciation reinforces masculine leadership and mutual respect. Today is your Day 8 Couples Convergence. You will exchange specific acknowledgments and clear minor friction.`,
+          morning: "Reflect on your partner's unspoken efforts and daily contributions.",
+          daytime: "Notice where appreciation has been neglected.",
+          evening: "COUPLE CONVERGENCE: Complete the appreciation exchange together.",
+          unhinged: "Express heartfelt gratitude to your partner for something they did months ago that still matters to you.",
+          questions: [
+            "Partner A & B: Name one specific thing your partner did recently that you haven't thanked them for.",
+            "Partner A & B: Say it out loud to them now before documenting your reflections here.",
+            "Shared Reflection: How does mutual appreciation elevate our daily relational atmosphere?"
+          ]
+        },
+        9: {
+          title: "Decisiveness & The Cost of Hesitation",
+          theme: "Training the muscle of swift, accountable decision-making.",
+          rigor: "🟢 ESTABLISHED (Decision Science & Executive Action)",
+          teaching: `Indecision is a decision to drift. Hesitation drains energy and signals lack of trust in your own judgment. 
+
+A sovereign man makes decisions with available data, takes action, and accepts full responsibility for adjusting course if the outcome is imperfect.`,
+          morning: "Decision Matrix: Identify 1 decision you have been delaying.",
+          daytime: "Speed Decision Practice: Make all minor decisions today (food, route, tasks) within 5 seconds without second-guessing.",
+          evening: "Review the outcome of your major decision.",
+          unhinged: "Execute the decision you have been delaying for weeks within the next 2 hours.",
+          questions: [
+            "What major decision am I avoiding out of fear of making a mistake?",
+            "What is the cost of my hesitation to my self-respect?",
+            "How can I practice taking swift, accountable action daily?"
+          ]
+        },
+        10: {
+          title: "The Sovereign Warrior & Emotional Composure",
+          theme: "Mastering calm clarity and poise under extreme pressure.",
+          rigor: "🟢 ESTABLISHED (Stress Inoculation & Stoic Composure)",
+          teaching: `True composure is tested when chaos strikes. Anyone can stay calm when things go well; a warrior maintains crystal clarity and emotional control when everything goes wrong.
+
+Train your nervous system to view stress as a signal to slow down, breathe deeper, and think more clearly.`,
+          morning: "Cold Exposure or High-Intensity Interval Training to practice mental stillness under physical stress.",
+          daytime: "Composure Under Fire: When an obstacle arises today, take a deep breath and respond with low, calm vocal tone.",
+          evening: "Stress audit.",
+          unhinged: "Remain completely calm and polite during a frustrating administrative or customer service interaction.",
+          questions: [
+            "How do I typically react when plans fall apart unexpectedly?",
+            "How can I train my body to remain calm under high pressure?",
+            "What does unshakeable composure look like in my career and family?"
+          ]
+        },
+        11: {
+          title: "Reconsolidation of Failure & Operational Intelligence",
+          theme: "Reframing past setbacks into valuable operational intelligence and wisdom.",
+          rigor: "🟢 ESTABLISHED (Post-Traumatic Growth & Memory Plasticity)",
+          teaching: `A man's character is defined not by his failures, but by how he interprets them. If you treat past defeats as permanent proof of inadequacy, you cripple your future agency.
+
+Reconsolidating failure means extracting the operational lesson, discarding shame, and using the experience as tuition paid for wisdom.`,
+          morning: "Failure Review: Bring to mind a major past failure.",
+          daytime: "Lessons Extracted: Write down 3 specific skills or insights you gained from that failure that make you dangerous today.",
+          evening: "Document your mindset shift.",
+          unhinged: "Call or write to an old mentor or partner from a failed project and thank them for the lesson.",
+          questions: [
+            "What past failure am I still holding as a personal defect?",
+            "What crucial lesson did that failure teach me?",
+            "How can I use that lesson to win in my current endeavors?"
+          ]
+        },
+        12: {
+          title: "Couples Convergence III: Values & Sovereignty Alignment",
+          theme: "Comparing core values and building complementary strength.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #3)",
+          isCouples: true,
+          teaching: `Aligning core values ensures that individual ambition and relational harmony reinforce each other. Today is your Day 12 Couples Convergence.`,
+          morning: "Reflect on your core values and non-negotiable standards.",
+          daytime: "Observe where your daily actions reflect your values.",
+          evening: "COUPLE CONVERGENCE: Complete the values alignment prompts together.",
+          unhinged: "Share your top core value with your partner and explain how it drives your life mission.",
+          questions: [
+            "Partner A & B: Where do our individual values naturally overlap?",
+            "Partner A & B: Where do they differ—and is that difference a conflict or a complementary strength?",
+            "Shared Reflection: How can we support each other's individual sovereignty while advancing together?"
+          ]
+        },
+        13: {
+          title: "Releasing Resentment & Efficiency of Mind",
+          theme: "Dropping old grudges to free up mental bandwidth for your mission.",
+          rigor: "🟢 ESTABLISHED (Cognitive Allostatic Load & Focus)",
+          teaching: `Carrying grudges against old bosses, ex-partners, or family members drains mental bandwidth that should be used for building your future. 
+
+Forgiveness is an act of ruthless efficiency. You release the debt not for their benefit, but to reclaim your energy for your own mission.`,
+          morning: "Cord-Cutting Breathing: Exhale heavily while mentally releasing old conflicts.",
+          daytime: "Drop the Grudge: When a bitter memory arises today, say: 'That debt is settled. My energy belongs to my mission.'",
+          evening: "Reflect on mental lightness.",
+          unhinged: "Write down an old grievance on paper and burn it in private.",
+          questions: [
+            "What old grudge am I holding that drains my mental energy?",
+            "How is holding onto past anger hindering my present performance?",
+            "What becomes possible when I release old debts permanently?"
+          ]
+        },
+        14: {
+          title: "Extreme Ownership & Zero Excuses",
+          theme: "Embodying radical ownership of everything in your domain.",
+          rigor: "🟢 ESTABLISHED (Internal Locus & Leadership)",
+          teaching: `When anything goes wrong in your domain, a sovereign man looks inward first. Blaming team members, weather, markets, or partners surrenders your power to fix the problem.
+
+When you take 100% ownership of everything in your world, you instantly reclaim 100% power to change it.`,
+          morning: "Ownership Oath: Declare: 'I am responsible for everything in my domain.'",
+          daytime: "Zero Excuses Day: If anything goes wrong today, take full responsibility immediately without shifting blame.",
+          evening: "Audit your ownership responses.",
+          unhinged: "Apologize to someone for a shared mistake, taking 100% of the blame yourself.",
+          questions: [
+            "Where am I still making excuses for my lack of progress?",
+            "How does taking radical ownership empower me to solve problems?",
+            "What is one area of my life where I need to take complete responsibility today?"
+          ]
+        },
+        15: {
+          title: "Living From the End (Neville's Assumption for Men)",
+          theme: "Embodying the posture and decision-making framework of your future self.",
+          rigor: "🔵 PLAUSIBLE (Mental Rehearsal & Neural Priming)",
+          teaching: `Do not wait until you have achieved success to carry yourself with authority, calm, and purpose. Assume the posture, breathing, and decision-making framework of the man you are becoming right now.
+
+When you embody the internal state of sovereignty, your external actions naturally align to produce that reality.`,
+          morning: "Future Self Posture: Stand in front of a mirror, roll shoulders back, breathe into pelvis, and embody your future self.",
+          daytime: "Decision Alignment: Make 3 key work or life decisions today from the perspective of your 5-year future self.",
+          evening: "Track shifts in authority.",
+          unhinged: "Upgrade one aspect of your daily wardrobe or workspace to match the standards of your future self.",
+          questions: [
+            "How does the future version of myself walk, make decisions, and lead?",
+            "What decision would my future self make today regarding my career or health?",
+            "What assumption about my capability am I ready to embody now?"
+          ]
+        },
+        16: {
+          title: "Couples Convergence IV: Future Vision & Leadership Alignment",
+          theme: "Aligning masculine leadership, shared vision, and mutual support.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #4)",
+          isCouples: true,
+          teaching: `Masculine leadership in a relationship is about initiating structure, safety, and vision that allows both partners to flourish in sovereignty. Today is your Day 16 Couples Convergence.`,
+          morning: "Leadership reflection on your shared household trajectory.",
+          daytime: "Initiate an intentional plan for your evening together.",
+          evening: "COUPLE CONVERGENCE: Complete the future vision prompts together.",
+          unhinged: "Plan and execute a surprise experience for your partner down to every detail.",
+          questions: [
+            "Partner A & B: What is your vision for our shared life 12 months from now?",
+            "Partner A & B: How can I better support your personal sovereignty and goals?",
+            "Shared Reflection: What shared commitment will anchor our future trajectory?"
+          ]
+        },
+        17: {
+          title: "Upgrading the Masculine Self-Concept",
+          theme: "Rewriting core identity statements from trying to being.",
+          rigor: "🟢 ESTABLISHED (Identity-Based Action Theory)",
+          teaching: `If your self-concept is 'I am trying to get disciplined,' every daily task will feel like a war of attrition. Shifting your self-concept to 'I am a disciplined man of honor' transforms habits into automated expressions of identity.`,
+          morning: "Identity Statements: Write 3 core declarations (e.g., 'I am a man of disciplined action').",
+          daytime: "Identity Action: Execute every task today as a direct expression of your new identity statements.",
+          evening: "Self-concept review.",
+          unhinged: "Execute a 60-minute deep work session with zero interruptions, zero tab switching, and complete focus.",
+          questions: [
+            "What weak self-concept label am I permanently discarding today?",
+            "What are my 3 core declarations of my new masculine identity?",
+            "How did my actions today reflect my upgraded self-concept?"
+          ]
+        },
+        18: {
+          title: "Hermetic Rhythm & Unshakeable Center",
+          theme: "Maintaining stoic composure during natural life swings and market tides.",
+          rigor: "🟣 PHILOSOPHICAL (Hermetic Principles & Stoicism)",
+          teaching: `Tides ebb and flow; markets rise and fall; energy waxes and wanes. A sovereign man does not panic during low tides, nor does he become arrogant during high tides.
+
+Mastery is remaining anchored at the center of the wheel while the outer rim spins.`,
+          morning: "Center Meditation: Visualize yourself as a deep mountain unbothered by surface storms.",
+          daytime: "Equanimity Practice: Receive both good news and bad news today with the exact same calm composure.",
+          evening: "Reflect on emotional stability.",
+          unhinged: "Take a long walk in challenging weather without complaining or rushing.",
+          questions: [
+            "Where am I letting external circumstances dictate my mood?",
+            "How can I maintain an unshakeable center during tough weeks?",
+            "What does stoic equanimity mean in my daily leadership?"
+          ]
+        },
+        19: {
+          title: "Hermetic Cause & Effect in Action",
+          theme: "Becoming an active generator of results rather than an effect.",
+          rigor: "🟢 ESTABLISHED (Internal Locus of Control)",
+          teaching: `You are either causing your life or suffering the effects of someone else's cause. A man of sovereignty accepts that his daily input directly generates his output.
+
+Stop reacting to the world; start initiating cause.`,
+          morning: "Initiation Commitment: Identify 1 area where you will take bold initiative today.",
+          daytime: "Initiate Action: Make the first move in a business deal, conversation, or project without waiting for instructions.",
+          evening: "Review your proactive initiatives.",
+          unhinged: "Reach out to someone prominent in your industry with a clear, valuable proposition.",
+          questions: [
+            "Where am I waiting for permission or instructions instead of taking initiative?",
+            "How can I become the primary cause in my professional domain?",
+            "What proactive move will I execute today?"
+          ]
+        },
+        20: {
+          title: "Couples Convergence V: Environmental & Habit Co-Creation",
+          theme: "Co-creating high-performance living spaces and daily protocols.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #5)",
+          isCouples: true,
+          teaching: `When both partners align their daily environment, protocols, and habits, the home becomes a sanctuary of high performance, peace, and mutual elevation. Today is your Day 20 Couples Convergence.`,
+          morning: "Environmental review of your shared home.",
+          daytime: "Eliminate friction in shared spaces.",
+          evening: "COUPLE CONVERGENCE: Complete the habit co-creation prompts together.",
+          unhinged: "Clean and organize a major shared room in your home together until it looks like a luxury sanctuary.",
+          questions: [
+            "Partner A & B: What daily habit or environmental change should we make in our home?",
+            "Partner A & B: What shared boundary will protect our sanctuary moving forward?",
+            "Shared Reflection: How can our home environment better support our mutual awakening?"
+          ]
+        },
+        21: {
+          title: "Pattern Recognition & The Rational Lab",
+          theme: "Analyzing synchronicities and opportunities with rigorous discernment.",
+          rigor: "🟢 ESTABLISHED (Pattern Recognition & Critical Thinking)",
+          teaching: `High-performing men possess exceptional pattern recognition. They notice market trends, interpersonal cues, and subtle synchronicities before others do.
+
+Combine sharp intuitive pattern recognition with rigorous logical verification. Test your hypotheses before risking resources.`,
+          morning: "Pattern Scan: Review recent events in your work or life for recurring themes.",
+          daytime: "Hypothesis Testing: Test an intuitive hunch in your work using a small, controlled experiment.",
+          evening: "Analyze the results with cold logic.",
+          unhinged: "Log 3 synchronicities or unexpected occurrences today and write down both a logical and a symbolic explanation for each.",
+          questions: [
+            "What pattern in my industry or life am I currently ignoring?",
+            "How do I balance intuitive hunches with logical verification?",
+            "What strategic decision does my pattern recognition point toward?"
+          ]
+        },
+        22: {
+          title: "Grounded Presence & Command",
+          theme: "Developing quiet, unshakeable physical and vocal presence.",
+          rigor: "🟢 ESTABLISHED (Non-Verbal Communication & Posture)",
+          teaching: `Command is not loud or aggressive; true presence is quiet, grounded, and spacious. It is communicated through posture, eye contact, vocal depth, and the absence of fidgeting or rushed speech.
+
+When you slow down your physical tempo, you instantly project authority and calm the room.`,
+          morning: "Vocal & Posture Grounding: Practice speaking slowly from your lower abdomen in front of a mirror.",
+          daytime: "Slow Tempo: Slow down your physical movements and speech by 20% today in all meetings.",
+          evening: "Audit your presence.",
+          unhinged: "Maintain steady, relaxed eye contact during a conversation without looking away first or fidgeting.",
+          questions: [
+            "Where do I fidget, rush, or over-explain out of nervous energy?",
+            "How can I cultivate a quiet, grounded presence that commands respect naturally?",
+            "How does my body posture affect my internal confidence?"
+          ]
+        },
+        23: {
+          title: "Mastery Through Discipline & Routine",
+          theme: "Automating excellence through daily non-negotiable protocols.",
+          rigor: "🟢 ESTABLISHED (Habit Automation & Cognitive Load)",
+          teaching: `Motivation is unreliable; discipline is freedom. When your daily habits are automated into non-negotiable protocols, you save decision-making energy for high-level strategic tasks.
+
+A disciplined man does what needs to be done regardless of whether he feels like it.`,
+          morning: "Protocol Execution: Complete your morning routine with zero hesitation or deviation.",
+          daytime: "Flawless Execution: Treat every task today, large or small, with absolute precision and craftsmanship.",
+          evening: "Audit your discipline.",
+          unhinged: "Wake up at 5:00 AM, complete a grueling workout, and start deep work before 7:00 AM.",
+          questions: [
+            "Where am I relying on motivation instead of daily non-negotiable discipline?",
+            "What 3 daily protocols will automate my future success?",
+            "How does discipline build unshakeable self-respect?"
+          ]
+        },
+        24: {
+          title: "Couples Convergence VI: Deep Fear & Shadow Sharing",
+          theme: "Revealing hidden vulnerabilities and deepening relational trust.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #6)",
+          isCouples: true,
+          teaching: `Masculine vulnerability is the courageous revelation of truth from a place of grounded strength. Today is your Day 24 Couples Convergence, sharing deep fears and shadow material.`,
+          morning: "Reflect on hidden fears about future capability or adequacy.",
+          daytime: "Observe where you posture invulnerability.",
+          evening: "COUPLE CONVERGENCE: Complete the deep vulnerability prompts together.",
+          unhinged: "Share one genuine fear about the future with your partner without masking it.",
+          questions: [
+            "Partner A & B: What fear or shadow aspect do you worry would make your partner love you less?",
+            "Partner A & B: How can we hold safer space for each other's vulnerabilities?",
+            "Shared Reflection: How did sharing your truth affect your connection today?"
+          ]
+        },
+        25: {
+          title: "Building Sacred Structure & Environment",
+          theme: "Designing your physical environment to force optimal focus and growth.",
+          rigor: "🟢 ESTABLISHED (Environmental Psychology & Choice Architecture)",
+          teaching: `Environment shapes behavior far more than willpower. If your workspace or home is cluttered, chaotic, or filled with friction, your mind will mirror that chaos.
+
+Design your environment to make good habits frictionless and bad habits nearly impossible.`,
+          morning: "Workspace Audit: Clear all clutter from your desk or room.",
+          daytime: "Friction Reduction: Redesign your physical workspace to optimize deep work and focus.",
+          evening: "Reflect on mental clarity in an organized space.",
+          unhinged: "Throw away or donate 10 items in your home that represent an outdated, low-standard version of yourself.",
+          questions: [
+            "How does my physical environment reflect my internal state of mind?",
+            "What environmental friction is slowing down my daily execution?",
+            "How can I design my space to force focus and excellence?"
+          ]
+        },
+        26: {
+          title: "Cultivating Deep Solitude & Stillness",
+          theme: "Using silence as a forge for vision and sovereign strength.",
+          rigor: "🟢 ESTABLISHED (Solitude & Cognitive Processing)",
+          teaching: `A man who cannot sit alone in a quiet room for an hour without distraction is vulnerable to every passing temptation and opinion.
+
+Solitude is where vision is forged, strategy is clarified, and soul identity is anchored. Seek silence regularly.`,
+          morning: "45 Minutes of Silent Stillness: Sit quietly without phone, notebook, or agenda.",
+          daytime: "Solo Walk: Take a 30-minute walk outdoors in complete silence with zero technology.",
+          evening: "Journal on insights gained in silence.",
+          unhinged: "Spend an entire half-day alone outdoors in nature without bringing a single screen or media device.",
+          questions: [
+            "What truth emerges when I sit in complete silence?",
+            "Why do I fear or avoid solitude?",
+            "How can I build regular solitude into my weekly battle rhythm?"
+          ]
+        },
+        27: {
+          title: "Integrated Masculine Strength & Vulnerability",
+          theme: "Synthesizing fierce drive with deep emotional maturity.",
+          rigor: "🟣 PHILOSOPHICAL (Integrated Masculine Archetype)",
+          teaching: `The highest expression of masculinity is integrated strength: fierce drive, absolute competence, unshakeable boundaries, combined with deep empathy, emotional presence, and genuine humility.
+
+You do not need to choose between being tough and being emotionally intelligent. Be both.`,
+          morning: "Synthesis Meditation: Embody both the strength of the shield and the openness of the heart.",
+          daytime: "Grounded Leadership: Lead a team or handle a difficult situation with firm standards wrapped in deep respect and emotional presence.",
+          evening: "Reflect on integrated power.",
+          unhinged: "Express genuine, deep appreciation to a man you respect, stating specifically how his character inspires you.",
+          questions: [
+            "Where have I been rigid or overly hardened when I should have been open?",
+            "Where have I been passive or soft when I should have held a firm standard?",
+            "What does integrated masculine strength look like in my daily life?"
+          ]
+        },
+        28: {
+          title: "Couples Convergence VII: The Ritual of Renewal",
+          theme: "Honoring transformation and sealing mutual partnership vows.",
+          rigor: "🔵 RELATIONAL 6D DYNAMICS (Couples Challenge #7)",
+          isCouples: true,
+          teaching: `As you conclude the 30-day journey, today is your Day 28 Couples Convergence—a sacred ritual of renewal, celebrating growth and sealing your partnership vows.`,
+          morning: "Reflect on your partner's growth over the past 28 days.",
+          daytime: "Prepare a meaningful space for evening reflection.",
+          evening: "COUPLE CONVERGENCE: Complete the renewal ritual prompts together.",
+          unhinged: "Write a short heartfelt declaration of honor for your partner and read it aloud.",
+          questions: [
+            "Partner A & B: What are you most proud of in your partner's transformation during this journey?",
+            "Partner A & B: What is one new vow you make to support our shared future?",
+            "Shared Reflection: How has our relational field upgraded across these weeks?"
+          ]
+        },
+        29: {
+          title: "Future Self Letter & Identity Sealing",
+          theme: "Anchoring your upgraded masculine self-concept for the long term.",
+          rigor: "🟢 ESTABLISHED (Prospective Self-Narrative)",
+          teaching: `Today you seal your new identity. Writing a letter from your future self 1 year ahead anchors your trajectory and commits your character to permanent growth.
+
+Review how far you have come in 29 days. You are no longer drifting. You are the sovereign architect of your life.`,
+          morning: "Future Self Letter: Spend 30 minutes writing a letter from your future self 1 year ahead.",
+          daytime: "Seal the Letter: Archive it in a safe, sacred place.",
+          evening: "Reflect on your 30-day transformation.",
+          unhinged: "Record a 3-minute video message to your future self speaking with absolute authority, clarity, and vision.",
+          questions: [
+            "What passive or weak habits have I permanently left behind in these 30 days?",
+            "What non-negotiable standards define my new masculine identity?",
+            "What is my directive to my future self for the next 12 months?"
+          ]
+        },
+        30: {
+          title: "The Final Initiation & Dual Transition Ritual",
+          theme: "Transitioning from drifting to sovereign manhood in dual convergence.",
+          rigor: "⚪ SYMBOLIC / 🟣 PHILOSOPHICAL (Initiation Rites & Dual Convergence)",
+          isCouples: true,
+          teaching: `You have completed the 30-Day Awakening Project. You have shed reactiveness, passive drift, and emotional numbness. You stand anchored in your own presence, purposeful in your actions, and sovereign in your choices.
+
+Day 30 is your initiation into living every day as a fully conscious, grounded, and powerful man, completed in sacred dual convergence.`,
+          morning: "Ceremonial Grounding: Cold shower followed by 15 minutes of silent, grounded meditation.",
+          daytime: "Complete your Personal Operating System in the final tab.",
+          evening: "FINAL INITIATION RITUAL & DUAL CONVERGENCE: Celebrate and seal your sovereignty together.",
+          unhinged: "Perform a personal ritual: light a candle, declare your sovereign identity out loud, and state your vow of honor.",
+          questions: [
+            "Who am I now that I have stopped drifting?",
+            "How will I embody grounded masculine leadership inside ordinary life every day?",
+            "What is my vow of honor and partnership moving forward?"
+          ]
         }
       }
     }
   };
-
-  const COUPLES = [
-    { id: 1, title: "Opening Check-In & Unmasking", desc: "Before starting the 30 days separately, name where you're each starting from. The listener's role is solely to host sovereign, unjudgmental space.", qA: "What mask do you feel most exhausted wearing in your daily life right now?", qB: "Is there any area of our relationship where you feel you need to perform for my approval?" },
-    { id: 2, title: "Appreciation Exchange", desc: "Specific appreciation lands differently than general praise. Name one tiny, specific thing your partner did recently that went unacknowledged.", qA: "Name one specific thing your partner did recently that you haven't thanked them for.", qB: "Say it out loud to them now before documenting your reaction here." }
-  ];
 
   // STATE
   let currentProfile = 'female';
@@ -480,11 +1456,17 @@ Real masculine strength is not the absence of feeling; it is the capacity to hol
     }
     container.style.display = 'flex';
     container.innerHTML = '';
+    const profile = CONTENT[currentProfile];
     
     for(let i = 1; i <= 30; i++) {
+      const dayData = profile.days[i];
       const chip = document.createElement('div');
-      chip.className = `day-chip ${i === currentDay ? 'active' : ''}`;
-      chip.innerText = `Day ${i}`;
+      let className = `day-chip ${i === currentDay ? 'active' : ''}`;
+      if (dayData && dayData.isCouples) {
+        className += ' is-couples';
+      }
+      chip.className = className;
+      chip.innerText = dayData && dayData.isCouples ? `D${i} 💍` : `Day ${i}`;
       chip.onclick = () => {
         currentDay = i;
         renderChips();
@@ -511,16 +1493,18 @@ Real masculine strength is not the absence of feeling; it is the capacity to hol
     document.getElementById('edition-badge').innerText = profile.badge;
 
     if (currentTab === 'journal') {
-      const dayData = profile.days[currentDay] || getFallbackDay(currentDay);
+      const dayData = profile.days[currentDay];
+      const isCouplesDay = dayData.isCouples;
+
       container.innerHTML = `
-        <div class="card day-header">
-          <span style="font-size:11px; font-weight:700; color:var(--accent); tracking-wide:1px;">${dayData.rigor}</span>
+        <div class="card ${isCouplesDay ? 'card-couples' : ''} day-header">
+          <span style="font-size:11px; font-weight:700; color:var(--accent); letter-spacing:1px;">${dayData.rigor} ${isCouplesDay ? '• 💍 COUPLES CONVERGENCE DAY' : ''}</span>
           <h1>${dayData.title}</h1>
           <p class="day-subtitle">"${dayData.theme}"</p>
         </div>
 
-        <div class="card">
-          <div class="section-title">📖 Deep Teaching</div>
+        <div class="card ${isCouplesDay ? 'card-couples' : ''}">
+          <div class="section-title">📖 6D Universe Teaching</div>
           <div class="teaching-text">${dayData.teaching}</div>
         </div>
 
@@ -531,50 +1515,29 @@ Real masculine strength is not the absence of feeling; it is the capacity to hol
         </div>
 
         <div class="card" style="background:var(--text-main); color:#FFF;">
-          <div class="section-title" style="color:var(--accent-subtle);">⚡ Unhinged Challenge</div>
+          <div class="section-title" style="color:var(--accent-subtle);">⚡ 6D Unhinged Challenge</div>
           <p style="font-size:13px; opacity:0.9;">${dayData.unhinged}</p>
         </div>
 
-        <div class="card">
-          <div class="section-title">✍️ Private Journal Reflections</div>
+        <div class="card ${isCouplesDay ? 'card-couples' : ''}">
+          <div class="section-title">${isCouplesDay ? '💍 Couples Convergence Reflections' : '✍️ Private Journal Reflections'}</div>
           ${dayData.questions.map((q, idx) => `
             <div class="journal-field">
               <label>${idx + 1}. ${q}</label>
-              <textarea rows="3" oninput="saveEntry('j_${currentDay}_${idx}', this.value)" placeholder="Write your unfiltered truth here...">${getSavedEntry('j_' + currentDay + '_' + idx)}</textarea>
+              <textarea rows="3" oninput="saveEntry('j_${currentDay}_${idx}', this.value)" placeholder="${isCouplesDay ? 'Write your shared or individual reflections here...' : 'Write your unfiltered truth here...'}">${getSavedEntry('j_' + currentDay + '_' + idx)}</textarea>
             </div>
           `).join('')}
         </div>
-      `;
-    } else if (currentTab === 'couples') {
-      container.innerHTML = `
-        <div class="card">
-          <h1 style="font-family:var(--font-serif); font-size:24px;">Couples Convergence</h1>
-          <p class="day-subtitle">Shared reflections meant to be opened side-by-side.</p>
-        </div>
-        ${COUPLES.map(c => `
-          <div class="card">
-            <div class="section-title">Convergence #${c.id}: ${c.title}</div>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">${c.desc}</p>
-            <div class="journal-field">
-              <label>Partner A: ${c.qA}</label>
-              <textarea rows="3" oninput="saveEntry('c_${c.id}_a', this.value)" placeholder="Partner A reflection...">${getSavedEntry('c_' + c.id + '_a')}</textarea>
-            </div>
-            <div class="journal-field">
-              <label>Partner B: ${c.qB}</label>
-              <textarea rows="3" oninput="saveEntry('c_${c.id}_b', this.value)" placeholder="Partner B reflection...">${getSavedEntry('c_' + c.id + '_b')}</textarea>
-            </div>
-          </div>
-        `).join('')}
       `;
     } else if (currentTab === 'os') {
       container.innerHTML = `
         <div class="card">
           <h1 style="font-family:var(--font-serif); font-size:24px;">Personal Operating System</h1>
-          <p class="day-subtitle">Your enduring architecture built across the 30 days.</p>
+          <p class="day-subtitle">Your enduring 6D architecture built across the 30 days.</p>
         </div>
         <div class="card">
           <div class="journal-field">
-            <label>Core Sovereignty Values</label>
+            <label>Core Sovereignty & 6D Values</label>
             <textarea rows="3" oninput="saveEntry('os_values', this.value)" placeholder="1. Presence over performance...">${getSavedEntry('os_values')}</textarea>
           </div>
           <div class="journal-field">
@@ -582,30 +1545,12 @@ Real masculine strength is not the absence of feeling; it is the capacity to hol
             <textarea rows="3" oninput="saveEntry('os_boundaries', this.value)" placeholder="List your non-negotiable standards...">${getSavedEntry('os_boundaries')}</textarea>
           </div>
           <div class="journal-field">
-            <label>"Falling Back into Old Patterns" Emergency Protocol</label>
+            <label>"Falling Back into 3D Patterns" Emergency Protocol</label>
             <textarea rows="3" oninput="saveEntry('os_protocol', this.value)" placeholder="1. Interoceptive scan. 2. Pause 3 seconds...">${getSavedEntry('os_protocol')}</textarea>
           </div>
         </div>
       `;
     }
-  }
-
-  function getFallbackDay(num) {
-    return {
-      title: `Initiation Day ${num}`,
-      theme: `Deepening Phase ${Math.ceil(num/5)} principles inside ordinary life.`,
-      rigor: "🔵 PLAUSIBLE (Synthesized Research)",
-      teaching: `Day ${num} asks: Who would you become if you stopped recreating your past? Examine how subtle routines preserve old self-concepts. Every choice today is either a vote for your past identity or a vote for your future sovereign identity.`,
-      morning: "15 Min Silent Observation on today's core inquiry.",
-      daytime: "Pattern Interrupt: Break 3 automatic habits today.",
-      evening: "Review choices made today from past vs. future self-concept.",
-      unhinged: "Do one small thing today purely because it makes you feel alive.",
-      questions: [
-        `What past narrative did I catch myself repeating on Day ${num}?`,
-        "What would my future self do in this exact situation?",
-        "Where can I release control and trust my deeper awareness?"
-      ]
-    };
   }
 
   // LOCAL STORAGE
